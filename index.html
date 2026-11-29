@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clube de Literatura Brasileira</title>
+<meta name="description" content="Cronograma de leitura do Clube de Literatura Brasileira: 38 livros, um por mês.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --surface: #fffdf9;
+    --ink: #1f2a24;
+    --muted: #6b6f66;
+    --line: #e4ddd0;
+    --accent: #1d6b45;      /* verde */
+    --accent-2: #e0a526;    /* amarelo */
+    --accent-soft: #e3efe7;
+    --done: #a39e93;
+    --x: #b8432f;
+    --shadow: 0 1px 2px rgba(31,42,36,.06), 0 4px 16px rgba(31,42,36,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #131815;
+      --surface: #1b211d;
+      --ink: #ece8df;
+      --muted: #a0a59c;
+      --line: #2c342f;
+      --accent: #5cbf8a;
+      --accent-2: #f0c14b;
+      --accent-soft: #1f3328;
+      --done: #6f746c;
+      --x: #e2735e;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #131815;
+    --surface: #1b211d;
+    --ink: #ece8df;
+    --muted: #a0a59c;
+    --line: #2c342f;
+    --accent: #5cbf8a;
+    --accent-2: #f0c14b;
+    --accent-soft: #1f3328;
+    --done: #6f746c;
+    --x: #e2735e;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+
+  header { margin-bottom: 32px; }
+  .flag {
+    display: flex; gap: 6px; margin-bottom: 18px;
+  }
+  .flag span { height: 6px; border-radius: 3px; }
+  .flag span:nth-child(1) { width: 40px; background: var(--accent); }
+  .flag span:nth-child(2) { width: 24px; background: var(--accent-2); }
+  .flag span:nth-child(3) { width: 12px; background: #2b4a8b; }
+  h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 6vw, 2.8rem);
+    line-height: 1.1;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+
+  .progress {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 10px;
+  }
+  .progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .progress-top strong { font-family: Fraunces, Georgia, serif; font-size: 1.25rem; }
+  .progress-top span { color: var(--muted); font-size: .9rem; }
+  .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--accent); border-radius: 4px; }
+  .next { font-size: .92rem; }
+  .next b { color: var(--accent); }
+
+  .tools { display: flex; justify-content: flex-end; margin: 28px 0 4px; }
+  .tools button {
+    font: inherit; font-size: .85rem; color: var(--muted);
+    background: none; border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 12px; cursor: pointer;
+  }
+  .tools button:hover { color: var(--ink); border-color: var(--muted); }
+
+  section { margin-top: 28px; }
+  h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin: 0 0 10px;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  h2 small { font-family: Inter, sans-serif; font-weight: 400; font-size: .8rem; color: var(--muted); }
+
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  li.book {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+  li.book.is-next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+
+  details > summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .month {
+    font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--muted); line-height: 1.2;
+  }
+  .month b { display: block; font-size: 1.05rem; color: var(--ink); letter-spacing: 0; text-transform: none; font-family: Fraunces, Georgia, serif; }
+  .title { min-width: 0; }
+  .title .t {
+    font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.08rem; line-height: 1.3;
+    text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px;
+    transition: text-decoration-color .15s;
+  }
+  summary:hover .title .t { text-decoration-color: currentColor; }
+  .title .a { color: var(--muted); font-size: .9rem; }
+  .tag {
+    font-size: .75rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .tag.next { background: var(--accent-soft); color: var(--accent); }
+  .chev { color: var(--muted); font-size: .8rem; transition: transform .15s; }
+  details[open] .chev { transform: rotate(90deg); }
+  .end { display: flex; align-items: center; gap: 10px; }
+
+  .detail {
+    padding: 0 14px 16px calc(64px + 26px);
+    color: var(--ink);
+  }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .meta span {
+    font-size: .78rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px;
+  }
+  .detail p { margin: 0; }
+
+  /* Lidos: riscados com X */
+  li.book.done { background: transparent; box-shadow: none; }
+  li.book.done .title .t,
+  li.book.done .title .a { color: var(--done); text-decoration: line-through; text-decoration-color: var(--x); text-decoration-thickness: 2px; }
+  li.book.done .month b { color: var(--done); }
+  .x {
+    width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--x); border: 2px solid var(--x);
+    font-weight: 700; font-size: .9rem; line-height: 1;
+  }
+
+  footer { margin-top: 40px; color: var(--muted); font-size: .82rem; }
+
+  @media (max-width: 520px) {
+    .wrap { padding-top: 32px; }
+    details > summary { grid-template-columns: 52px 1fr auto; gap: 10px; padding: 12px; }
+    .detail { padding: 0 12px 14px 12px; }
+    .tag.next { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="flag" aria-hidden="true"><span></span><span></span><span></span></div>
+    <h1>Clube de Literatura Brasileira</h1>
+    <p class="sub" id="sub"></p>
+    <div class="progress">
+      <div class="progress-top"><strong id="count"></strong><span id="pct"></span></div>
+      <div class="bar" role="progressbar" id="bar" aria-valuemin="0"><div id="barfill"></div></div>
+      <div class="next" id="next"></div>
+    </div>
+  </header>
+
+  <div class="tools"><button type="button" id="toggle">Abrir todos</button></div>
+  <main id="list"></main>
+
+  <footer>
+    Clique no título para ver o número aproximado de páginas e a sinopse.
+    O número de páginas varia conforme a edição.
+  </footer>
+</div>
+
+<script>
+// Primeiro mês do cronograma (um livro por mês, na ordem abaixo)
+const START = { year: 2026, month: 10 };
+
+const BOOKS = [
+  // Romantismo
+  { mov: "Romantismo", title: "A Moreninha", author: "Joaquim Manuel de Macedo", year: 1844, pages: 170, read: true,
+    syn: "Augusto, estudante de medicina, aposta com os amigos que não ficará apaixonado pela mesma moça por mais de quinze dias. Num fim de semana na ilha de Paquetá, conhece Carolina, a jovem morena e espirituosa que acaba mudando seus planos e que tem relação com uma promessa que ele fez na infância." },
+  { mov: "Romantismo", title: "Memórias de um Sargento de Milícias", author: "Manuel Antônio de Almeida", year: 1852, pages: 200, read: true,
+    syn: "No Rio de Janeiro da época de D. João VI, Leonardo, filho de imigrantes portugueses, é criado pelo padrinho barbeiro e passa a vida entre travessuras, amores e confusões, sempre perseguido pelo temido major Vidigal. É um retrato bem-humorado das camadas populares da cidade e um precursor do romance de costumes." },
+  { mov: "Romantismo", title: "Úrsula", author: "Maria Firmina dos Reis", year: 1859, pages: 200,
+    syn: "Considerado o primeiro romance abolicionista do Brasil escrito por uma mulher negra. A história de amor entre Úrsula e o jovem Tancredo é ameaçada pelo tio dela, o cruel comendador Fernando. Ao mesmo tempo, personagens escravizados como Túlio, Susana e Antero ganham voz e contam a memória da África e a violência da escravidão." },
+  { mov: "Romantismo", title: "Iracema", author: "José de Alencar", year: 1865, pages: 130,
+    syn: "Uma lenda sobre a origem do Ceará: Iracema, a 'virgem dos lábios de mel', guardiã do segredo da jurema do povo tabajara, apaixona-se pelo português Martim. Desse amor nasce Moacir, símbolo do encontro entre indígenas e europeus na formação do Brasil, em prosa muito poética." },
+  { mov: "Romantismo", title: "A Escrava Isaura", author: "Bernardo Guimarães", year: 1875, pages: 180,
+    syn: "Isaura é uma jovem escravizada, educada e de pele clara, perseguida pelo senhor Leôncio, que a deseja. Ela foge com o pai para o Recife, onde conhece o abolicionista Álvaro, mas Leôncio continua no seu encalço. Um romance popular que expõe, à sua maneira, a crueldade da escravidão." },
+  { mov: "Romantismo", title: "Senhora", author: "José de Alencar", year: 1875, pages: 240,
+    syn: "Aurélia, moça pobre, é trocada pelo noivo Fernando Seixas por um casamento com dote melhor. Ao herdar uma grande fortuna, ela 'compra' Seixas como marido, e o casamento vira um duelo de orgulho e ressentimento. Uma crítica ao casamento por interesse na sociedade do Rio de Janeiro." },
+  { mov: "Romantismo", title: "Helena", author: "Machado de Assis", year: 1876, pages: 200,
+    syn: "Ao morrer, o conselheiro Vale reconhece em testamento uma filha até então desconhecida, Helena, que passa a morar com a família. Ela conquista a todos, e o filho do conselheiro, Estácio, desenvolve por ela um afeto confuso. Um segredo sobre a verdadeira origem de Helena muda tudo. É um Machado ainda romântico, mas já com sua análise psicológica." },
+  // Realismo
+  { mov: "Realismo", title: "Memórias Póstumas de Brás Cubas", author: "Machado de Assis", year: 1881, pages: 220,
+    syn: "Um 'defunto autor' conta a própria vida depois de morto, com ironia e digressões. Brás Cubas, filho da elite carioca, relembra seus amores (como Virgília), suas ambições fracassadas e a filosofia do Humanitismo, de Quincas Borba. É o marco inicial do Realismo no Brasil." },
+  { mov: "Realismo", title: "O Alienista", author: "Machado de Assis", year: 1882, pages: 90,
+    syn: "O médico Simão Bacamarte funda a Casa Verde, um hospício na vila de Itaguaí, e começa a internar quem considera louco. Os critérios mudam a cada momento e logo quase toda a cidade está internada. Uma sátira curta e afiada sobre ciência, poder e os limites entre razão e loucura." },
+  { mov: "Realismo", title: "O Ateneu", author: "Raul Pompeia", year: 1888, pages: 230,
+    syn: "Sérgio relembra os anos que passou no Ateneu, um internato de prestígio comandado pelo vaidoso diretor Aristarco. Entre rivalidades, amizades, humilhações e descobertas, o colégio aparece como uma miniatura da sociedade. O romance é uma crítica à educação e à hipocrisia da elite." },
+  { mov: "Realismo", title: "Quincas Borba", author: "Machado de Assis", year: 1891, pages: 280,
+    syn: "Rubião, um professor de Barbacena, herda a fortuna do filósofo Quincas Borba, com a condição de cuidar do cachorro, que tem o mesmo nome. No Rio de Janeiro, apaixona-se por Sofia e é explorado pelo marido dela, Cristiano Palha, enquanto perde aos poucos o dinheiro e a razão." },
+  { mov: "Realismo", title: "Dom Casmurro", author: "Machado de Assis", year: 1899, pages: 220,
+    syn: "Bento Santiago, o 'Dom Casmurro', reconstrói sua história desde o amor de infância por Capitu até o casamento e a suspeita de que ela o traiu com seu melhor amigo, Escobar. Como tudo é contado só pela visão dele, cabe ao leitor decidir em quem acreditar." },
+  // Naturalismo
+  { mov: "Naturalismo", title: "O Mulato", author: "Aluísio Azevedo", year: 1881, pages: 300,
+    syn: "Raimundo, advogado formado na Europa, volta a São Luís do Maranhão para resolver negócios de família e se apaixona pela prima Ana Rosa. Ele descobre que é filho de uma mulher escravizada, e o preconceito da sociedade local se volta contra ele. É um marco do Naturalismo brasileiro e uma denúncia do racismo." },
+  { mov: "Naturalismo", title: "O Cortiço", author: "Aluísio Azevedo", year: 1890, pages: 260,
+    syn: "O português João Romão enriquece explorando todos à sua volta, inclusive Bertoleza, e constrói um cortiço no Rio de Janeiro. Ao lado, o sobrado do comerciante Miranda representa a ascensão burguesa. Personagens como Jerônimo e Rita Baiana mostram como o meio molda e transforma as pessoas." },
+  { mov: "Naturalismo", title: "A Falência", author: "Júlia Lopes de Almeida", year: 1901, pages: 380,
+    syn: "Francisco Teodoro, um rico comerciante de café do Rio de Janeiro, vê seus negócios desmoronarem. A crise financeira expõe as tensões da família, especialmente a vida da esposa, Camila, e das filhas. Quando tudo cai, as mulheres da casa precisam se reinventar. É uma obra importante de uma das grandes romancistas da virada do século." },
+  // Parnasianismo
+  { mov: "Parnasianismo", title: "Tarde", author: "Olavo Bilac", year: 1919, pages: 120, genre: "poesia",
+    syn: "O último livro de poemas de Bilac, publicado logo após sua morte. São sonetos de forma impecável sobre a passagem do tempo, a morte, o amor e a pátria. É aqui que está o famoso soneto 'Língua Portuguesa'. Uma boa porta de entrada para o rigor formal do Parnasianismo." },
+  // Simbolismo
+  { mov: "Simbolismo", title: "Broquéis", author: "Cruz e Sousa", year: 1893, pages: 100, genre: "poesia",
+    syn: "O livro que inaugura o Simbolismo no Brasil. Os poemas de Cruz e Sousa exploram a musicalidade, as imagens sensoriais, a obsessão pela cor branca e uma busca espiritual intensa. Por trás do lirismo está a experiência de um poeta negro, filho de escravizados, num país racista." },
+  { mov: "Simbolismo", title: "Missal", author: "Cruz e Sousa", year: 1893, pages: 120, genre: "poemas em prosa",
+    syn: "Lançado no mesmo ano de Broquéis, Missal reúne poemas em prosa: textos curtos, com ritmo e imagens de poesia, mas sem versos. Cruz e Sousa transforma cenas, sensações e estados de espírito em pequenas peças musicais e místicas." },
+  // Pré-Modernismo
+  { mov: "Pré-Modernismo", title: "Os Sertões", author: "Euclides da Cunha", year: 1902, pages: 600,
+    syn: "Um misto de reportagem, ensaio e literatura sobre a Guerra de Canudos (1896–1897), no sertão da Bahia. O livro se divide em 'A Terra', 'O Homem' e 'A Luta' e mostra como o exército da República massacrou a comunidade liderada por Antônio Conselheiro. A leitura é longa e densa, mas fundamental." },
+  { mov: "Pré-Modernismo", title: "Triste Fim de Policarpo Quaresma", author: "Lima Barreto", year: 1915, pages: 250,
+    syn: "O major Policarpo Quaresma é um nacionalista apaixonado: estuda o folclore, toca violão e chega a pedir que o tupi seja a língua oficial do Brasil. Suas tentativas de servir à pátria (com um requerimento, um sítio e a defesa de Floriano Peixoto) terminam em desilusão. Uma sátira tragicômica da Primeira República." },
+  // Modernismo 1ª fase
+  { mov: "Modernismo · 1ª fase", title: "Macunaíma", author: "Mário de Andrade", year: 1928, pages: 200,
+    syn: "Macunaíma, o 'herói sem nenhum caráter', nasce na floresta amazônica e parte para São Paulo atrás da muiraquitã, um amuleto roubado pelo gigante Venceslau Pietro Pietra. Misturando lendas indígenas, folclore e humor, o livro cria uma rapsódia sobre a identidade brasileira." },
+  // Modernismo 2ª fase
+  { mov: "Modernismo · 2ª fase", title: "O Quinze", author: "Rachel de Queiroz", year: 1930, pages: 150,
+    syn: "A grande seca de 1915 no Ceará vista por dois caminhos: o da professora Conceição, independente e dividida em relação ao primo Vicente, e o do vaqueiro Chico Bento, que parte a pé com a família como retirante. Escrito por Rachel de Queiroz aos 20 anos, é um marco do romance regionalista." },
+  { mov: "Modernismo · 2ª fase", title: "Angústia", author: "Graciliano Ramos", year: 1936, pages: 280,
+    syn: "Luís da Silva, funcionário público pobre em Maceió, se apaixona pela vizinha Marina, que o troca pelo rico e confiante Julião Tavares. Narrado como um fluxo de consciência atormentado, o romance acompanha o ciúme, a humilhação e a obsessão crescentes de Luís até um desfecho violento." },
+  { mov: "Modernismo · 2ª fase", title: "Capitães de Areia", author: "Jorge Amado", year: 1937, pages: 280,
+    syn: "Em Salvador, um grupo de meninos abandonados vive em um trapiche e sobrevive de pequenos furtos. Liderados por Pedro Bala, personagens como Professor, Sem-Pernas, Pirulito e Dora mostram a infância marginalizada com ternura e denúncia social. O livro chegou a ser queimado em praça pública no Estado Novo." },
+  { mov: "Modernismo · 2ª fase", title: "Vidas Secas", author: "Graciliano Ramos", year: 1938, pages: 130,
+    syn: "Fabiano, sinhá Vitória, os dois filhos e a cachorra Baleia fogem da seca pelo sertão nordestino. Em capítulos quase independentes, a prosa seca de Graciliano mostra a luta pela sobrevivência, a exploração e a dificuldade dessas pessoas de se expressarem. É um dos livros mais marcantes da literatura brasileira." },
+  { mov: "Modernismo · 2ª fase", title: "O Tempo e o Vento", author: "Erico Verissimo", year: 1949, pages: 2200,
+    note: "trilogia: O Continente (1949), O Retrato (1951) e O Arquipélago (1962)",
+    syn: "Uma saga que acompanha duzentos anos da história do Rio Grande do Sul, de 1745 a 1945, através das famílias Terra e Cambará. Personagens como Ana Terra e o capitão Rodrigo atravessam guerras, revoluções e mudanças políticas. São três volumes longos, então vale considerar mais de um mês." },
+  // Modernismo 3ª fase
+  { mov: "Modernismo · 3ª fase", title: "A Rosa do Povo", author: "Carlos Drummond de Andrade", year: 1945, pages: 200, genre: "poesia",
+    syn: "Escrito durante a Segunda Guerra Mundial e o Estado Novo, é o livro mais engajado de Drummond. Os poemas falam de solidariedade, medo, injustiça e esperança, sem deixar de lado memórias pessoais e reflexões sobre a própria poesia. Inclui 'A flor e a náusea'." },
+  { mov: "Modernismo · 3ª fase", title: "Ciranda de Pedra", author: "Lygia Fagundes Telles", year: 1954, pages: 200,
+    syn: "Virgínia, a filha caçula de um casal separado, cresce excluída do círculo das irmãs mais velhas e dos amigos delas: a 'ciranda' em que ela tanto queria entrar. Já adulta, volta para tentar fazer parte desse grupo e descobre o que havia por trás dele. Um romance sobre família, solidão e as aparências da elite paulistana." },
+  { mov: "Modernismo · 3ª fase", title: "O Auto da Compadecida", author: "Ariano Suassuna", year: 1955, pages: 180, genre: "teatro",
+    syn: "No sertão da Paraíba, os amigos João Grilo e Chicó se metem em trapaças envolvendo um padre, um bispo, um padeiro e sua mulher, e até o enterro de uma cachorra. Depois de um ataque de cangaceiros, todos vão a julgamento diante de Jesus, do Diabo e de Nossa Senhora, a Compadecida. Uma peça hilária baseada na cultura popular nordestina." },
+  { mov: "Modernismo · 3ª fase", title: "Grande Sertão: Veredas", author: "João Guimarães Rosa", year: 1956, pages: 600,
+    syn: "Riobaldo, um ex-jagunço, conta sua vida a um visitante: as batalhas no sertão de Minas Gerais, a dúvida sobre ter feito um pacto com o Diabo e o amor por Diadorim, seu companheiro de bando. Com uma linguagem reinventada e sem divisão em capítulos, é um dos romances mais importantes da língua portuguesa." },
+  { mov: "Modernismo · 3ª fase", title: "Laços de Família", author: "Clarice Lispector", year: 1960, pages: 130, genre: "contos",
+    syn: "Treze contos em que personagens comuns, muitas vezes mulheres na rotina doméstica, vivem um momento de revelação que desestabiliza tudo. Inclui 'Amor', 'Feliz Aniversário', 'Uma Galinha' e 'O Búfalo'. É uma boa porta de entrada para Clarice." },
+  { mov: "Modernismo · 3ª fase", title: "A Paixão Segundo G.H.", author: "Clarice Lispector", year: 1964, pages: 180,
+    syn: "G.H., uma escultora de classe alta, entra no quarto da empregada que acabou de sair do emprego e encontra uma barata. A partir desse encontro, ela mergulha numa experiência intensa sobre identidade, existência e o sentido de estar viva. Quase não há ação: é um romance introspectivo e filosófico." },
+  { mov: "Modernismo · 3ª fase", title: "A Hora da Estrela", author: "Clarice Lispector", year: 1977, pages: 90,
+    syn: "O narrador Rodrigo S.M. conta a história de Macabéa, uma jovem alagoana pobre e solitária que vive no Rio de Janeiro, datilógrafa, que mal sabe que existe. Ao mesmo tempo, ele reflete sobre a própria dificuldade de escrever sobre ela. Foi o último livro publicado em vida por Clarice." },
+  // Contemporânea
+  { mov: "Contemporânea", title: "Quarto de Despejo", author: "Carolina Maria de Jesus", year: 1960, pages: 200, genre: "diário",
+    syn: "O diário de Carolina Maria de Jesus, catadora de papel e mãe solo de três filhos na favela do Canindé, em São Paulo, entre 1955 e 1960. Com uma escrita direta e poderosa, ela registra a fome, o trabalho, a política e os sonhos. Foi um fenômeno de vendas e traduzido para muitas línguas." },
+  { mov: "Contemporânea", title: "Cidade de Deus", author: "Paulo Lins", year: 1997, pages: 550,
+    syn: "A formação do conjunto habitacional Cidade de Deus, no Rio de Janeiro, e a escalada da violência entre os anos 1960 e 1980. Baseado em anos de pesquisa e na vivência do autor, o romance acompanha dezenas de personagens, da malandragem à guerra do tráfico. Deu origem ao filme de 2002." },
+  { mov: "Contemporânea", title: "Um Defeito de Cor", author: "Ana Maria Gonçalves", year: 2006, pages: 950,
+    syn: "Kehinde é capturada no Daomé, na África, aos oito anos, e escravizada na Bahia. Já idosa, ela narra sua vida em busca do filho que perdeu: a escravidão, a compra da liberdade, a Revolta dos Malês e a volta à África. Um romance épico e muito longo, que talvez valha mais de um mês." },
+  { mov: "Contemporânea", title: "Torto Arado", author: "Itamar Vieira Junior", year: 2019, pages: 260,
+    syn: "Na Chapada Diamantina, na Bahia, as irmãs Bibiana e Belonísia têm suas vidas unidas por um acidente com uma faca na infância. Filhas de trabalhadores rurais que vivem numa fazenda em condições análogas à escravidão, elas crescem entre a herança do jarê, a luta pela terra e caminhos diferentes. Vencedor dos prêmios Jabuti e Oceanos." },
+  { mov: "Contemporânea", title: "O Avesso da Pele", author: "Jeferson Tenório", year: 2020, pages: 190,
+    syn: "Pedro reconstrói a vida do pai, Henrique, um professor negro de Porto Alegre morto numa abordagem policial. Ao falar diretamente com o pai, ele revisita a infância, o casamento dos pais e o racismo que atravessou a vida de toda a família. Vencedor do Prêmio Jabuti." },
+];
+
+const MONTHS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const fmtPages = n => "~" + n.toLocaleString("pt-BR") + " páginas";
+
+BOOKS.forEach((b, i) => {
+  const m0 = (START.month - 1) + i;
+  b.y = START.year + Math.floor(m0 / 12);
+  b.m = m0 % 12;
+});
+
+const total = BOOKS.length;
+const doneCount = BOOKS.filter(b => b.read).length;
+const nextIdx = BOOKS.findIndex(b => !b.read);
+const first = BOOKS[0], last = BOOKS[total - 1];
+const monthLabel = b => `${MONTHS[b.m]}/${String(b.y).slice(2)}`;
+
+document.getElementById("sub").textContent =
+  `${total} livros, um por mês · de ${MONTHS[first.m]}/${first.y} a ${MONTHS[last.m]}/${last.y}`;
+document.getElementById("count").textContent = `${doneCount} de ${total} lidos`;
+document.getElementById("pct").textContent = `${Math.round(doneCount / total * 100)}%`;
+document.getElementById("barfill").style.width = (doneCount / total * 100) + "%";
+const bar = document.getElementById("bar");
+bar.setAttribute("aria-valuemax", total);
+bar.setAttribute("aria-valuenow", doneCount);
+if (nextIdx >= 0) {
+  const n = BOOKS[nextIdx];
+  document.getElementById("next").innerHTML =
+    `Próximo: <b>${n.title}</b>, de ${n.author} (${MONTHS[n.m]}/${n.y})`;
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const main = document.getElementById("list");
+let section, ol, current = null;
+
+BOOKS.forEach((b, i) => {
+  if (b.mov !== current) {
+    current = b.mov;
+    const count = BOOKS.filter(x => x.mov === current).length;
+    section = document.createElement("section");
+    section.innerHTML = `<h2>${esc(current)} <small>${count} ${count === 1 ? "livro" : "livros"}</small></h2>`;
+    ol = document.createElement("ol");
+    section.appendChild(ol);
+    main.appendChild(section);
+  }
+  const li = document.createElement("li");
+  li.className = "book" + (b.read ? " done" : "") + (i === nextIdx ? " is-next" : "");
+  const meta = [fmtPages(b.pages), String(b.year)];
+  if (b.genre) meta.push(b.genre);
+  if (b.note) meta.push(b.note);
+  const end = b.read
+    ? `<span class="x" title="Lido" aria-label="Lido">✕</span>`
+    : (i === nextIdx ? `<span class="tag next">próximo</span>` : "");
+  li.innerHTML = `
+    <details>
+      <summary>
+        <span class="month">${MONTHS[b.m]}<b>${b.y}</b></span>
+        <span class="title">
+          <span class="t">${esc(b.title)}</span><br>
+          <span class="a">${esc(b.author)} · ${b.year}</span>
+        </span>
+        <span class="end">${end}<span class="chev" aria-hidden="true">▶</span></span>
+      </summary>
+      <div class="detail">
+        <div class="meta">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</div>
+        <p>${esc(b.syn)}</p>
+      </div>
+    </details>`;
+  ol.appendChild(li);
+});
+
+const toggle = document.getElementById("toggle");
+toggle.addEventListener("click", () => {
+  const all = [...document.querySelectorAll("details")];
+  const open = !all.every(d => d.open);
+  all.forEach(d => d.open = open);
+  toggle.textContent = open ? "Fechar todos" : "Abrir todos";
+});
+</script>
+</body>
+</html>
