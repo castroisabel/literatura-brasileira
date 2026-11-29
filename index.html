@@ -4,51 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clube de Literatura Brasileira</title>
-<meta name="description" content="Cronograma de leitura do Clube de Literatura Brasileira: 38 livros, um por mês.">
+<meta name="description" content="Cronograma de leitura do Clube de Literatura Brasileira.">
+<link rel="icon" href="cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f3ec;
-    --surface: #fffdf9;
-    --ink: #1f2a24;
-    --muted: #6b6f66;
-    --line: #e4ddd0;
-    --accent: #1d6b45;      /* verde */
-    --accent-2: #e0a526;    /* amarelo */
-    --accent-soft: #e3efe7;
-    --done: #a39e93;
-    --x: #b8432f;
-    --shadow: 0 1px 2px rgba(31,42,36,.06), 0 4px 16px rgba(31,42,36,.05);
+    --bg: #fbf8f4;
+    --surface: #ffffff;
+    --ink: #1b1a19;
+    --muted: #77716a;
+    --line: #ebe5dd;
+    --rosa: #d63f8c;        /* o rosa da capa */
+    --rosa-soft: #f6d3e4;
+    --verde: #1f7a4d;       /* o verde da gravata */
+    --verde-soft: #d2eadb;
+    --read: #bdb6ad;
+    --read-soft: #d9d2c9;
+    --empty: #f1ece6;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #131815;
-      --surface: #1b211d;
-      --ink: #ece8df;
-      --muted: #a0a59c;
-      --line: #2c342f;
-      --accent: #5cbf8a;
-      --accent-2: #f0c14b;
-      --accent-soft: #1f3328;
-      --done: #6f746c;
-      --x: #e2735e;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+      --bg: #141213;
+      --surface: #1c1a1b;
+      --ink: #f1ece6;
+      --muted: #a39c95;
+      --line: #2e2a2b;
+      --rosa: #f07ab4;
+      --rosa-soft: #4d2338;
+      --verde: #62c48f;
+      --verde-soft: #1d3a2a;
+      --read: #635d58;
+      --read-soft: #3a3536;
+      --empty: #221f20;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #131815;
-    --surface: #1b211d;
-    --ink: #ece8df;
-    --muted: #a0a59c;
-    --line: #2c342f;
-    --accent: #5cbf8a;
-    --accent-2: #f0c14b;
-    --accent-soft: #1f3328;
-    --done: #6f746c;
-    --x: #e2735e;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+    --bg: #141213;
+    --surface: #1c1a1b;
+    --ink: #f1ece6;
+    --muted: #a39c95;
+    --line: #2e2a2b;
+    --rosa: #f07ab4;
+    --rosa-soft: #4d2338;
+    --verde: #62c48f;
+    --verde-soft: #1d3a2a;
+    --read: #635d58;
+    --read-soft: #3a3536;
+    --empty: #221f20;
   }
 
   * { box-sizing: border-box; }
@@ -57,163 +61,237 @@
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font: 15px/1.6 "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+  .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
 
-  header { margin-bottom: 32px; }
-  .flag {
-    display: flex; gap: 6px; margin-bottom: 18px;
+  .layout {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 16px 72px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
   }
-  .flag span { height: 6px; border-radius: 3px; }
-  .flag span:nth-child(1) { width: 40px; background: var(--accent); }
-  .flag span:nth-child(2) { width: 24px; background: var(--accent-2); }
-  .flag span:nth-child(3) { width: 12px; background: #2b4a8b; }
+  @media (min-width: 960px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 340px;
+      grid-template-areas: "intro cal" "list cal";
+      column-gap: 64px;
+      row-gap: 40px;
+    }
+    .intro { grid-area: intro; }
+    .cal   { grid-area: cal; position: sticky; top: 32px; align-self: start; }
+    main   { grid-area: list; }
+  }
+
+  /* ---------- Cabeçalho ---------- */
+  .brand { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
+  .brand img {
+    width: 76px; height: 76px; border-radius: 50%; object-fit: cover; flex: none;
+    background: var(--rosa);
+  }
+  .eyebrow {
+    font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--rosa);
+  }
   h1 {
-    font-family: Fraunces, Georgia, serif;
-    font-weight: 700;
-    font-size: clamp(2rem, 6vw, 2.8rem);
-    line-height: 1.1;
-    margin: 0 0 8px;
-    letter-spacing: -0.01em;
+    font-family: "Instrument Serif", Georgia, serif; font-weight: 400;
+    font-size: clamp(2.3rem, 6.5vw, 3.4rem); line-height: 1; letter-spacing: -0.01em;
+    margin: 4px 0 0;
   }
-  .sub { color: var(--muted); margin: 0 0 24px; }
+  h1 em { color: var(--rosa); }
+  .sub { color: var(--muted); margin: 0 0 28px; }
 
-  .progress {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 16px 18px;
-    box-shadow: var(--shadow);
-    display: grid;
-    gap: 10px;
+  .progress { display: grid; gap: 10px; }
+  .progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .progress-top .n { font-family: "Instrument Serif", Georgia, serif; font-size: 1.6rem; line-height: 1; }
+  .progress-top .n span { color: var(--muted); }
+  .progress-top .p { color: var(--muted); font-size: .85rem; }
+  .bar { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--rosa); }
+  .next { font-size: .92rem; color: var(--muted); }
+  .next b { color: var(--ink); font-weight: 600; }
+  .next .note { font-style: italic; }
+
+  /* ---------- Lista ---------- */
+  .tools { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+  .link-btn {
+    font: inherit; font-size: .82rem; color: var(--muted); background: none; border: 0; padding: 4px 0; cursor: pointer;
+    text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line);
   }
-  .progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .progress-top strong { font-family: Fraunces, Georgia, serif; font-size: 1.25rem; }
-  .progress-top span { color: var(--muted); font-size: .9rem; }
-  .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
-  .bar > div { height: 100%; background: var(--accent); border-radius: 4px; }
-  .next { font-size: .92rem; }
-  .next b { color: var(--accent); }
+  .link-btn:hover { color: var(--ink); text-decoration-color: currentColor; }
 
-  .tools { display: flex; justify-content: flex-end; margin: 28px 0 4px; }
-  .tools button {
-    font: inherit; font-size: .85rem; color: var(--muted);
-    background: none; border: 1px solid var(--line); border-radius: 999px;
-    padding: 5px 12px; cursor: pointer;
-  }
-  .tools button:hover { color: var(--ink); border-color: var(--muted); }
-
-  section { margin-top: 28px; }
+  section + section { margin-top: 36px; }
   h2 {
-    font-family: Fraunces, Georgia, serif;
-    font-weight: 600;
-    font-size: 1.3rem;
-    margin: 0 0 10px;
     display: flex; align-items: baseline; gap: 10px;
+    font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
   }
-  h2 small { font-family: Inter, sans-serif; font-weight: 400; font-size: .8rem; color: var(--muted); }
+  h2::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--verde); transform: translateY(-1px); }
 
-  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  li.book {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-  }
-  li.book.is-next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
-
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.book { border-bottom: 1px solid var(--line); }
   details > summary {
-    list-style: none;
-    cursor: pointer;
-    display: grid;
-    grid-template-columns: 64px 1fr auto;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    border-radius: 12px;
+    list-style: none; cursor: pointer;
+    display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; align-items: center;
+    padding: 14px 4px;
   }
   details > summary::-webkit-details-marker { display: none; }
-  details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  details > summary:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px; border-radius: 6px; }
 
-  .month {
-    font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
-    color: var(--muted); line-height: 1.2;
-  }
-  .month b { display: block; font-size: 1.05rem; color: var(--ink); letter-spacing: 0; text-transform: none; font-family: Fraunces, Georgia, serif; }
+  .date { text-align: center; line-height: 1; }
+  .date .d { display: block; font-family: "Instrument Serif", Georgia, serif; font-size: 1.7rem; }
+  .date .m { display: block; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+
   .title { min-width: 0; }
   .title .t {
-    font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.08rem; line-height: 1.3;
-    text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px;
+    font-family: "Instrument Serif", Georgia, serif; font-size: 1.32rem; line-height: 1.2;
+    text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1px;
     transition: text-decoration-color .15s;
   }
-  summary:hover .title .t { text-decoration-color: currentColor; }
-  .title .a { color: var(--muted); font-size: .9rem; }
-  .tag {
-    font-size: .75rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
-  }
-  .tag.next { background: var(--accent-soft); color: var(--accent); }
-  .chev { color: var(--muted); font-size: .8rem; transition: transform .15s; }
-  details[open] .chev { transform: rotate(90deg); }
-  .end { display: flex; align-items: center; gap: 10px; }
+  summary:hover .title .t { text-decoration-color: var(--rosa); }
+  .title .a { color: var(--muted); font-size: .88rem; }
+  .title .per { font-size: .8rem; color: var(--muted); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 0 10px; }
+  .title .per i { font-style: normal; color: var(--verde); font-weight: 500; }
 
-  .detail {
-    padding: 0 14px 16px calc(64px + 26px);
-    color: var(--ink);
+  .end { display: flex; align-items: center; gap: 10px; }
+  .tag {
+    font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--rosa); border: 1px solid var(--rosa); border-radius: 999px; padding: 2px 8px; white-space: nowrap;
   }
-  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-  .meta span {
-    font-size: .78rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px;
-  }
+  .plus { color: var(--muted); font-size: 1.1rem; line-height: 1; width: 14px; text-align: center; transition: transform .2s; }
+  details[open] .plus { transform: rotate(45deg); }
+
+  .detail { padding: 0 4px 18px calc(52px + 18px); max-width: 62ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 8px; font-size: .78rem; color: var(--muted); }
+  .meta span + span::before { content: "·"; margin-right: 14px; }
   .detail p { margin: 0; }
 
-  /* Lidos: riscados com X */
-  li.book.done { background: transparent; box-shadow: none; }
-  li.book.done .title .t,
-  li.book.done .title .a { color: var(--done); text-decoration: line-through; text-decoration-color: var(--x); text-decoration-thickness: 2px; }
-  li.book.done .month b { color: var(--done); }
-  .x {
-    width: 26px; height: 26px; border-radius: 50%;
-    display: grid; place-items: center;
-    color: var(--x); border: 2px solid var(--x);
-    font-weight: 700; font-size: .9rem; line-height: 1;
-  }
+  li.book.is-next .date .d { color: var(--rosa); }
+  li.book.is-sel { background: linear-gradient(90deg, var(--rosa-soft), transparent 70%); }
 
-  footer { margin-top: 40px; color: var(--muted); font-size: .82rem; }
+  /* Lidos: riscados com X */
+  li.book.done .title .t, li.book.done .title .a {
+    color: var(--read); text-decoration: line-through; text-decoration-color: var(--rosa); text-decoration-thickness: 1.5px;
+  }
+  li.book.done .date .d, li.book.done .date .m, li.book.done .per { color: var(--read); }
+  li.book.done .per i { color: var(--read); }
+  .x { color: var(--rosa); font-size: 1.05rem; font-weight: 600; line-height: 1; }
+
+  /* ---------- Calendário ---------- */
+  .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .cal-head .lbl { font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .yr { display: flex; align-items: center; gap: 6px; }
+  .yr span { font-family: "Instrument Serif", Georgia, serif; font-size: 1.15rem; min-width: 120px; text-align: center; line-height: 1; white-space: nowrap; }
+  .mo .mn .my { color: var(--rosa); font-weight: 500; letter-spacing: .04em; }
+  .yr button {
+    font: inherit; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
+    color: var(--ink); cursor: pointer; display: grid; place-items: center; font-size: .9rem;
+  }
+  .yr button:disabled { opacity: .35; cursor: default; }
+  .yr button:not(:disabled):hover { border-color: var(--rosa); color: var(--rosa); }
+
+  .months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 14px; }
+  .mo .mn { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+  .dy {
+    aspect-ratio: 1; border-radius: 3px; background: var(--empty); position: relative;
+  }
+  .dy.blank { background: transparent; }
+  .dy.a { background: var(--rosa-soft); cursor: pointer; }
+  .dy.b { background: var(--verde-soft); cursor: pointer; }
+  .dy.r { background: var(--read-soft); cursor: pointer; }
+  .dy.meet { background: var(--rosa); cursor: pointer; border-radius: 50%; }
+  .dy.meet.r { background: var(--read); }
+  .dy.today { box-shadow: 0 0 0 1.5px var(--ink); }
+  .months.has-sel .dy.a:not(.sel), .months.has-sel .dy.b:not(.sel), .months.has-sel .dy.r:not(.sel),
+  .months.has-sel .dy.meet:not(.sel) { opacity: .35; }
+  .dy.sel.a, .dy.sel.b, .dy.sel.r { background: var(--rosa-soft); box-shadow: inset 0 0 0 1px var(--rosa); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; font-size: .75rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .sw.a { background: var(--rosa-soft); } .sw.b { background: var(--verde-soft); }
+  .sw.meet { background: var(--rosa); border-radius: 50%; } .sw.r { background: var(--read-soft); }
+  .sw.today { background: transparent; box-shadow: 0 0 0 1.5px var(--ink); }
+
+  .info {
+    margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); min-height: 3.2em;
+  }
+  .info b { display: block; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 1.2rem; color: var(--ink); line-height: 1.2; }
+
+  footer { grid-column: 1 / -1; color: var(--muted); font-size: .8rem; }
 
   @media (max-width: 520px) {
-    .wrap { padding-top: 32px; }
-    details > summary { grid-template-columns: 52px 1fr auto; gap: 10px; padding: 12px; }
-    .detail { padding: 0 12px 14px 12px; }
-    .tag.next { display: none; }
+    .layout { padding-top: 32px; }
+    .brand img { width: 60px; height: 60px; }
+    details > summary { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; }
+    .detail { padding-left: 4px; }
+    .tag { display: none; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="flag" aria-hidden="true"><span></span><span></span><span></span></div>
-    <h1>Clube de Literatura Brasileira</h1>
+<div class="layout">
+  <header class="intro">
+    <div class="brand">
+      <img src="cover.jpg" alt="Retrato de Machado de Assis sobre fundo rosa, a capa do clube">
+      <div>
+        <div class="eyebrow">Cronograma de leitura</div>
+        <h1>Clube de Literatura <em>Brasileira</em></h1>
+      </div>
+    </div>
     <p class="sub" id="sub"></p>
     <div class="progress">
-      <div class="progress-top"><strong id="count"></strong><span id="pct"></span></div>
+      <div class="progress-top"><div class="n" id="count"></div><div class="p" id="pct"></div></div>
       <div class="bar" role="progressbar" id="bar" aria-valuemin="0"><div id="barfill"></div></div>
       <div class="next" id="next"></div>
     </div>
   </header>
 
-  <div class="tools"><button type="button" id="toggle">Abrir todos</button></div>
-  <main id="list"></main>
+  <aside class="cal" aria-label="Calendário de leitura">
+    <div class="cal-head">
+      <div class="lbl">Calendário</div>
+      <div class="yr">
+        <button type="button" id="prev" aria-label="12 meses anteriores">‹</button>
+        <span id="year"></span>
+        <button type="button" id="nextYr" aria-label="Próximos 12 meses">›</button>
+      </div>
+    </div>
+    <div class="months" id="months"></div>
+    <div class="legend">
+      <span><i class="sw a"></i><i class="sw b"></i>leitura</span>
+      <span><i class="sw meet"></i>encontro</span>
+      <span><i class="sw r"></i>lido</span>
+      <span><i class="sw today"></i>hoje</span>
+    </div>
+    <div class="info" id="info"></div>
+  </aside>
+
+  <main>
+    <div class="tools"><button type="button" class="link-btn" id="toggle">Abrir todos</button></div>
+    <div id="list"></div>
+  </main>
 
   <footer>
-    Clique no título para ver o número aproximado de páginas e a sinopse.
+    Datas aproximadas. Prazo por tamanho: até 200 páginas, 3 semanas; até 400, 1 mês; até 600, 6 semanas; acima disso, 2 meses.
     O número de páginas varia conforme a edição.
   </footer>
 </div>
 
 <script>
-// Primeiro mês do cronograma (um livro por mês, na ordem abaixo)
-const START = { year: 2026, month: 10 };
+// ---------------------------------------------------------------
+// Para marcar um livro como lido: acrescente  read: true
+// Para mudar a ordem: mova a linha do livro dentro da lista.
+// ---------------------------------------------------------------
+
+// Livros já lidos, com as datas reais
+const READ_PERIODS = {
+  "A Moreninha": ["2026-10-01", "2026-10-31"],
+  "Memórias de um Sargento de Milícias": ["2026-11-01", "2026-11-30"],
+};
+// Início do primeiro livro ainda não lido; os seguintes começam no dia do encontro anterior
+const NEXT_START = "2026-12-01";
 
 const BOOKS = [
   // Romantismo
@@ -221,10 +299,10 @@ const BOOKS = [
     syn: "Augusto, estudante de medicina, aposta com os amigos que não ficará apaixonado pela mesma moça por mais de quinze dias. Num fim de semana na ilha de Paquetá, conhece Carolina, a jovem morena e espirituosa que acaba mudando seus planos e que tem relação com uma promessa que ele fez na infância." },
   { mov: "Romantismo", title: "Memórias de um Sargento de Milícias", author: "Manuel Antônio de Almeida", year: 1852, pages: 200, read: true,
     syn: "No Rio de Janeiro da época de D. João VI, Leonardo, filho de imigrantes portugueses, é criado pelo padrinho barbeiro e passa a vida entre travessuras, amores e confusões, sempre perseguido pelo temido major Vidigal. É um retrato bem-humorado das camadas populares da cidade e um precursor do romance de costumes." },
-  { mov: "Romantismo", title: "Úrsula", author: "Maria Firmina dos Reis", year: 1859, pages: 200,
-    syn: "Considerado o primeiro romance abolicionista do Brasil escrito por uma mulher negra. A história de amor entre Úrsula e o jovem Tancredo é ameaçada pelo tio dela, o cruel comendador Fernando. Ao mesmo tempo, personagens escravizados como Túlio, Susana e Antero ganham voz e contam a memória da África e a violência da escravidão." },
   { mov: "Romantismo", title: "Iracema", author: "José de Alencar", year: 1865, pages: 130,
     syn: "Uma lenda sobre a origem do Ceará: Iracema, a 'virgem dos lábios de mel', guardiã do segredo da jurema do povo tabajara, apaixona-se pelo português Martim. Desse amor nasce Moacir, símbolo do encontro entre indígenas e europeus na formação do Brasil, em prosa muito poética." },
+  { mov: "Romantismo", title: "Úrsula", author: "Maria Firmina dos Reis", year: 1859, pages: 200,
+    syn: "Considerado o primeiro romance abolicionista do Brasil escrito por uma mulher negra. A história de amor entre Úrsula e o jovem Tancredo é ameaçada pelo tio dela, o cruel comendador Fernando. Ao mesmo tempo, personagens escravizados como Túlio, Susana e Antero ganham voz e contam a memória da África e a violência da escravidão." },
   { mov: "Romantismo", title: "A Escrava Isaura", author: "Bernardo Guimarães", year: 1875, pages: 180,
     syn: "Isaura é uma jovem escravizada, educada e de pele clara, perseguida pelo senhor Leôncio, que a deseja. Ela foge com o pai para o Recife, onde conhece o abolicionista Álvaro, mas Leôncio continua no seu encalço. Um romance popular que expõe, à sua maneira, a crueldade da escravidão." },
   { mov: "Romantismo", title: "Senhora", author: "José de Alencar", year: 1875, pages: 240,
@@ -258,7 +336,7 @@ const BOOKS = [
   { mov: "Simbolismo", title: "Missal", author: "Cruz e Sousa", year: 1893, pages: 120, genre: "poemas em prosa",
     syn: "Lançado no mesmo ano de Broquéis, Missal reúne poemas em prosa: textos curtos, com ritmo e imagens de poesia, mas sem versos. Cruz e Sousa transforma cenas, sensações e estados de espírito em pequenas peças musicais e místicas." },
   // Pré-Modernismo
-  { mov: "Pré-Modernismo", title: "Os Sertões", author: "Euclides da Cunha", year: 1902, pages: 600,
+  { mov: "Pré-Modernismo", title: "Os Sertões", author: "Euclides da Cunha", year: 1902, pages: 650,
     syn: "Um misto de reportagem, ensaio e literatura sobre a Guerra de Canudos (1896–1897), no sertão da Bahia. O livro se divide em 'A Terra', 'O Homem' e 'A Luta' e mostra como o exército da República massacrou a comunidade liderada por Antônio Conselheiro. A leitura é longa e densa, mas fundamental." },
   { mov: "Pré-Modernismo", title: "Triste Fim de Policarpo Quaresma", author: "Lima Barreto", year: 1915, pages: 250,
     syn: "O major Policarpo Quaresma é um nacionalista apaixonado: estuda o folclore, toca violão e chega a pedir que o tupi seja a língua oficial do Brasil. Suas tentativas de servir à pátria (com um requerimento, um sítio e a defesa de Floriano Peixoto) terminam em desilusão. Uma sátira tragicômica da Primeira República." },
@@ -274,9 +352,12 @@ const BOOKS = [
     syn: "Em Salvador, um grupo de meninos abandonados vive em um trapiche e sobrevive de pequenos furtos. Liderados por Pedro Bala, personagens como Professor, Sem-Pernas, Pirulito e Dora mostram a infância marginalizada com ternura e denúncia social. O livro chegou a ser queimado em praça pública no Estado Novo." },
   { mov: "Modernismo · 2ª fase", title: "Vidas Secas", author: "Graciliano Ramos", year: 1938, pages: 130,
     syn: "Fabiano, sinhá Vitória, os dois filhos e a cachorra Baleia fogem da seca pelo sertão nordestino. Em capítulos quase independentes, a prosa seca de Graciliano mostra a luta pela sobrevivência, a exploração e a dificuldade dessas pessoas de se expressarem. É um dos livros mais marcantes da literatura brasileira." },
-  { mov: "Modernismo · 2ª fase", title: "O Tempo e o Vento", author: "Erico Verissimo", year: 1949, pages: 2200,
-    note: "trilogia: O Continente (1949), O Retrato (1951) e O Arquipélago (1962)",
-    syn: "Uma saga que acompanha duzentos anos da história do Rio Grande do Sul, de 1745 a 1945, através das famílias Terra e Cambará. Personagens como Ana Terra e o capitão Rodrigo atravessam guerras, revoluções e mudanças políticas. São três volumes longos, então vale considerar mais de um mês." },
+  { mov: "Modernismo · 2ª fase", title: "O Continente", author: "Erico Verissimo", year: 1949, pages: 850, genre: "O Tempo e o Vento, parte 1",
+    syn: "A primeira parte da saga O Tempo e o Vento. Vai de meados do século XVIII ao fim do XIX e conta a formação do Rio Grande do Sul pela história das famílias Terra e Cambará, com personagens como Ana Terra, o capitão Rodrigo e Bibiana. A narrativa é costurada pelo cerco ao Sobrado da família durante a Revolução Federalista." },
+  { mov: "Modernismo · 2ª fase", title: "O Retrato", author: "Erico Verissimo", year: 1951, pages: 650, genre: "O Tempo e o Vento, parte 2",
+    syn: "A segunda parte da saga. No começo do século XX, o jovem médico Rodrigo Terra Cambará volta a Santa Fé cheio de ideais e, aos poucos, se acomoda ao poder e à política local. O retrato pintado dele na juventude vira símbolo da distância entre quem ele quis ser e quem se tornou." },
+  { mov: "Modernismo · 2ª fase", title: "O Arquipélago", author: "Erico Verissimo", year: 1962, pages: 1300, genre: "O Tempo e o Vento, parte 3",
+    syn: "A parte final da saga, de 1922 a 1945. Rodrigo se envolve na Revolução de 1930 e vai para o Rio de Janeiro com Getúlio Vargas, enquanto a família se fragmenta como as ilhas de um arquipélago. O filho dele, Floriano, que é escritor, decide contar a história da família e fecha o ciclo." },
   // Modernismo 3ª fase
   { mov: "Modernismo · 3ª fase", title: "A Rosa do Povo", author: "Carlos Drummond de Andrade", year: 1945, pages: 200, genre: "poesia",
     syn: "Escrito durante a Segunda Guerra Mundial e o Estado Novo, é o livro mais engajado de Drummond. Os poemas falam de solidariedade, medo, injustiça e esperança, sem deixar de lado memórias pessoais e reflexões sobre a própria poesia. Inclui 'A flor e a náusea'." },
@@ -284,7 +365,7 @@ const BOOKS = [
     syn: "Virgínia, a filha caçula de um casal separado, cresce excluída do círculo das irmãs mais velhas e dos amigos delas: a 'ciranda' em que ela tanto queria entrar. Já adulta, volta para tentar fazer parte desse grupo e descobre o que havia por trás dele. Um romance sobre família, solidão e as aparências da elite paulistana." },
   { mov: "Modernismo · 3ª fase", title: "O Auto da Compadecida", author: "Ariano Suassuna", year: 1955, pages: 180, genre: "teatro",
     syn: "No sertão da Paraíba, os amigos João Grilo e Chicó se metem em trapaças envolvendo um padre, um bispo, um padeiro e sua mulher, e até o enterro de uma cachorra. Depois de um ataque de cangaceiros, todos vão a julgamento diante de Jesus, do Diabo e de Nossa Senhora, a Compadecida. Uma peça hilária baseada na cultura popular nordestina." },
-  { mov: "Modernismo · 3ª fase", title: "Grande Sertão: Veredas", author: "João Guimarães Rosa", year: 1956, pages: 600,
+  { mov: "Modernismo · 3ª fase", title: "Grande Sertão: Veredas", author: "João Guimarães Rosa", year: 1956, pages: 560,
     syn: "Riobaldo, um ex-jagunço, conta sua vida a um visitante: as batalhas no sertão de Minas Gerais, a dúvida sobre ter feito um pacto com o Diabo e o amor por Diadorim, seu companheiro de bando. Com uma linguagem reinventada e sem divisão em capítulos, é um dos romances mais importantes da língua portuguesa." },
   { mov: "Modernismo · 3ª fase", title: "Laços de Família", author: "Clarice Lispector", year: 1960, pages: 130, genre: "contos",
     syn: "Treze contos em que personagens comuns, muitas vezes mulheres na rotina doméstica, vivem um momento de revelação que desestabiliza tudo. Inclui 'Amor', 'Feliz Aniversário', 'Uma Galinha' e 'O Búfalo'. É uma boa porta de entrada para Clarice." },
@@ -298,73 +379,103 @@ const BOOKS = [
   { mov: "Contemporânea", title: "Cidade de Deus", author: "Paulo Lins", year: 1997, pages: 550,
     syn: "A formação do conjunto habitacional Cidade de Deus, no Rio de Janeiro, e a escalada da violência entre os anos 1960 e 1980. Baseado em anos de pesquisa e na vivência do autor, o romance acompanha dezenas de personagens, da malandragem à guerra do tráfico. Deu origem ao filme de 2002." },
   { mov: "Contemporânea", title: "Um Defeito de Cor", author: "Ana Maria Gonçalves", year: 2006, pages: 950,
-    syn: "Kehinde é capturada no Daomé, na África, aos oito anos, e escravizada na Bahia. Já idosa, ela narra sua vida em busca do filho que perdeu: a escravidão, a compra da liberdade, a Revolta dos Malês e a volta à África. Um romance épico e muito longo, que talvez valha mais de um mês." },
+    syn: "Kehinde é capturada no Daomé, na África, aos oito anos, e escravizada na Bahia. Já idosa, ela narra sua vida em busca do filho que perdeu: a escravidão, a compra da liberdade, a Revolta dos Malês e a volta à África. Um romance épico e muito longo." },
   { mov: "Contemporânea", title: "Torto Arado", author: "Itamar Vieira Junior", year: 2019, pages: 260,
     syn: "Na Chapada Diamantina, na Bahia, as irmãs Bibiana e Belonísia têm suas vidas unidas por um acidente com uma faca na infância. Filhas de trabalhadores rurais que vivem numa fazenda em condições análogas à escravidão, elas crescem entre a herança do jarê, a luta pela terra e caminhos diferentes. Vencedor dos prêmios Jabuti e Oceanos." },
   { mov: "Contemporânea", title: "O Avesso da Pele", author: "Jeferson Tenório", year: 2020, pages: 190,
     syn: "Pedro reconstrói a vida do pai, Henrique, um professor negro de Porto Alegre morto numa abordagem policial. Ao falar diretamente com o pai, ele revisita a infância, o casamento dos pais e o racismo que atravessou a vida de toda a família. Vencedor do Prêmio Jabuti." },
 ];
 
-const MONTHS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-const fmtPages = n => "~" + n.toLocaleString("pt-BR") + " páginas";
+// ---------- Datas ----------
+const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const MESES_LONGOS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const addDays = (dt, n) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n);
+const addMonths = (dt, n) => {
+  const last = new Date(dt.getFullYear(), dt.getMonth() + n + 1, 0).getDate();
+  return new Date(dt.getFullYear(), dt.getMonth() + n, Math.min(dt.getDate(), last));
+};
+const key = dt => dt.getFullYear() * 10000 + dt.getMonth() * 100 + dt.getDate();
+const fmt = (dt, withYear) => `${dt.getDate()} ${MESES[dt.getMonth()]}${withYear ? " " + dt.getFullYear() : ""}`;
 
-BOOKS.forEach((b, i) => {
-  const m0 = (START.month - 1) + i;
-  b.y = START.year + Math.floor(m0 / 12);
-  b.m = m0 % 12;
+function prazo(p) {
+  if (p <= 200) return { label: "3 semanas", end: s => addDays(s, 21) };
+  if (p <= 400) return { label: "1 mês",     end: s => addMonths(s, 1) };
+  if (p <= 600) return { label: "6 semanas", end: s => addDays(s, 42) };
+  return              { label: "2 meses",   end: s => addMonths(s, 2) };
+}
+
+let cursor = parse(NEXT_START);
+BOOKS.forEach(b => {
+  const fixed = READ_PERIODS[b.title];
+  b.dur = prazo(b.pages).label;
+  if (fixed) {
+    b.start = parse(fixed[0]); b.end = parse(fixed[1]); b.dur = "1 mês";
+  } else {
+    b.start = cursor; b.end = prazo(b.pages).end(cursor); cursor = b.end;
+  }
 });
 
+// Mapa dia -> livro (o dia do encontro pertence ao livro que termina)
+const dayMap = new Map();
+BOOKS.forEach((b, i) => {
+  for (let d = b.start; d < b.end; d = addDays(d, 1)) {
+    if (!dayMap.has(key(d)) || dayMap.get(key(d)).meet === false) dayMap.set(key(d), { i, meet: false });
+  }
+});
+BOOKS.forEach((b, i) => dayMap.set(key(b.end), { i, meet: true }));
+
+// ---------- Cabeçalho ----------
 const total = BOOKS.length;
 const doneCount = BOOKS.filter(b => b.read).length;
 const nextIdx = BOOKS.findIndex(b => !b.read);
 const first = BOOKS[0], last = BOOKS[total - 1];
-const monthLabel = b => `${MONTHS[b.m]}/${String(b.y).slice(2)}`;
-
 document.getElementById("sub").textContent =
-  `${total} livros, um por mês · de ${MONTHS[first.m]}/${first.y} a ${MONTHS[last.m]}/${last.y}`;
-document.getElementById("count").textContent = `${doneCount} de ${total} lidos`;
+  `${total} livros, de ${MESES_LONGOS[first.start.getMonth()]} de ${first.start.getFullYear()} a ${MESES_LONGOS[last.end.getMonth()]} de ${last.end.getFullYear()}.`;
+document.getElementById("count").innerHTML = `${doneCount} <span>de ${total} lidos</span>`;
 document.getElementById("pct").textContent = `${Math.round(doneCount / total * 100)}%`;
 document.getElementById("barfill").style.width = (doneCount / total * 100) + "%";
 const bar = document.getElementById("bar");
 bar.setAttribute("aria-valuemax", total);
 bar.setAttribute("aria-valuenow", doneCount);
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 if (nextIdx >= 0) {
   const n = BOOKS[nextIdx];
   document.getElementById("next").innerHTML =
-    `Próximo: <b>${n.title}</b>, de ${n.author} (${MONTHS[n.m]}/${n.y})`;
+    `Agora: <b>${esc(n.title)}</b>, de ${esc(n.author)}. Encontro em ${fmt(n.end, true)}.`;
 }
 
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const main = document.getElementById("list");
-let section, ol, current = null;
-
+// ---------- Lista ----------
+const listEl = document.getElementById("list");
+let ol, current = null;
+const rows = [];
 BOOKS.forEach((b, i) => {
   if (b.mov !== current) {
     current = b.mov;
-    const count = BOOKS.filter(x => x.mov === current).length;
-    section = document.createElement("section");
-    section.innerHTML = `<h2>${esc(current)} <small>${count} ${count === 1 ? "livro" : "livros"}</small></h2>`;
+    const sec = document.createElement("section");
+    sec.innerHTML = `<h2>${esc(current)}</h2>`;
     ol = document.createElement("ol");
-    section.appendChild(ol);
-    main.appendChild(section);
+    sec.appendChild(ol);
+    listEl.appendChild(sec);
   }
   const li = document.createElement("li");
   li.className = "book" + (b.read ? " done" : "") + (i === nextIdx ? " is-next" : "");
-  const meta = [fmtPages(b.pages), String(b.year)];
+  li.id = "livro-" + i;
+  const meta = [`~${b.pages.toLocaleString("pt-BR")} páginas`, String(b.year)];
   if (b.genre) meta.push(b.genre);
-  if (b.note) meta.push(b.note);
-  const end = b.read
-    ? `<span class="x" title="Lido" aria-label="Lido">✕</span>`
-    : (i === nextIdx ? `<span class="tag next">próximo</span>` : "");
+  const end = b.read ? `<span class="x" title="Lido" aria-label="Lido">✕</span>`
+                     : (i === nextIdx ? `<span class="tag">agora</span>` : "");
   li.innerHTML = `
     <details>
       <summary>
-        <span class="month">${MONTHS[b.m]}<b>${b.y}</b></span>
+        <span class="date" aria-label="Encontro em ${fmt(b.end, true)}"><span class="d">${b.end.getDate()}</span><span class="m">${MESES[b.end.getMonth()]} ${String(b.end.getFullYear()).slice(2)}</span></span>
         <span class="title">
           <span class="t">${esc(b.title)}</span><br>
-          <span class="a">${esc(b.author)} · ${b.year}</span>
+          <span class="a">${esc(b.author)}</span>
+          <span class="per"><span>${fmt(b.start)} → ${fmt(b.end)}</span><i>${b.dur}</i></span>
         </span>
-        <span class="end">${end}<span class="chev" aria-hidden="true">▶</span></span>
+        <span class="end">${end}<span class="plus" aria-hidden="true">+</span></span>
       </summary>
       <div class="detail">
         <div class="meta">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</div>
@@ -372,6 +483,8 @@ BOOKS.forEach((b, i) => {
       </div>
     </details>`;
   ol.appendChild(li);
+  rows.push(li);
+  li.querySelector("details").addEventListener("toggle", e => { if (e.target.open) select(i, false); });
 });
 
 const toggle = document.getElementById("toggle");
@@ -381,6 +494,83 @@ toggle.addEventListener("click", () => {
   all.forEach(d => d.open = open);
   toggle.textContent = open ? "Fechar todos" : "Abrir todos";
 });
+
+// ---------- Calendário ----------
+// "Ano do clube": janelas de 12 meses a partir do mês do primeiro livro
+const mIdx = dt => dt.getFullYear() * 12 + dt.getMonth();
+const baseIdx = mIdx(first.start);
+const maxWin = Math.floor((mIdx(last.end) - baseIdx) / 12);
+const winOf = dt => Math.min(maxWin, Math.max(0, Math.floor((mIdx(dt) - baseIdx) / 12)));
+const today = new Date();
+let selected = -1;
+let win = nextIdx >= 0 ? winOf(BOOKS[nextIdx].start) : 0;
+
+const monthsEl = document.getElementById("months");
+const infoEl = document.getElementById("info");
+
+function renderCal() {
+  const a = baseIdx + win * 12, z = a + 11;
+  const yy = i => String(Math.floor(i / 12)).slice(2);
+  document.getElementById("year").textContent = `${MESES[a % 12]}/${yy(a)} – ${MESES[z % 12]}/${yy(z)}`;
+  document.getElementById("prev").disabled = win <= 0;
+  document.getElementById("nextYr").disabled = win >= maxWin;
+  monthsEl.classList.toggle("has-sel", selected >= 0);
+  let html = "";
+  for (let k = 0; k < 12; k++) {
+    const year = Math.floor((a + k) / 12), m = (a + k) % 12;
+    const firstDay = new Date(year, m, 1).getDay();
+    const days = new Date(year, m + 1, 0).getDate();
+    let cells = "";
+    for (let k = 0; k < firstDay; k++) cells += `<span class="dy blank"></span>`;
+    for (let d = 1; d <= days; d++) {
+      const dt = new Date(year, m, d);
+      const hit = dayMap.get(key(dt));
+      let cls = "dy", title = fmt(dt, true);
+      if (hit) {
+        const b = BOOKS[hit.i];
+        cls += b.read ? " r" : (hit.i % 2 ? " b" : " a");
+        if (hit.meet) { cls += " meet"; title += ` · encontro: ${b.title}`; }
+        else title += ` · ${b.title}`;
+        if (hit.i === selected) cls += " sel";
+      }
+      if (key(dt) === key(today)) cls += " today";
+      cells += `<span class="${cls}" ${hit ? `data-i="${hit.i}"` : ""} title="${esc(title)}"></span>`;
+    }
+    const yLabel = (k === 0 || m === 0) ? ` <span class="my">${year}</span>` : "";
+    html += `<div class="mo"><div class="mn">${MESES[m]}${yLabel}</div><div class="grid">${cells}</div></div>`;
+  }
+  monthsEl.innerHTML = html;
+  renderInfo();
+}
+
+function renderInfo() {
+  const i = selected >= 0 ? selected : nextIdx;
+  if (i < 0) { infoEl.textContent = ""; return; }
+  const b = BOOKS[i];
+  const pre = selected >= 0 ? "" : "Agora · ";
+  infoEl.innerHTML = `${pre}${fmt(b.start, true)} → encontro em ${fmt(b.end, true)} · ${b.dur}<b>${esc(b.title)}</b>`;
+}
+
+function select(i, scroll) {
+  selected = i;
+  rows.forEach((r, k) => r.classList.toggle("is-sel", k === i));
+  win = winOf(BOOKS[i].start);
+  renderCal();
+  if (scroll) {
+    const d = rows[i].querySelector("details");
+    d.open = true;
+    rows[i].scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+monthsEl.addEventListener("click", e => {
+  const c = e.target.closest("[data-i]");
+  if (c) select(Number(c.dataset.i), true);
+});
+document.getElementById("prev").addEventListener("click", () => { if (win > 0) { win--; renderCal(); } });
+document.getElementById("nextYr").addEventListener("click", () => { if (win < maxWin) { win++; renderCal(); } });
+
+renderCal();
 </script>
 </body>
 </html>
