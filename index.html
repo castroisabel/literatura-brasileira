@@ -81,8 +81,12 @@
       row-gap: 40px;
     }
     .intro { grid-area: intro; }
-    .cal   { grid-area: cal; position: sticky; top: 32px; align-self: start; }
+    .cal   { grid-area: cal; align-self: start; }
     main   { grid-area: list; }
+  }
+  /* Calendário fixo ao rolar só quando cabe inteiro na tela */
+  @media (min-width: 960px) and (min-height: 760px) {
+    .cal { position: sticky; top: 32px; }
   }
 
   /* ---------- Cabeçalho ---------- */
@@ -220,7 +224,7 @@
   }
   .info b { display: block; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 1.2rem; color: var(--ink); line-height: 1.2; }
 
-  footer { grid-column: 1 / -1; color: var(--muted); font-size: .8rem; }
+  footer { margin-top: 32px; color: var(--muted); font-size: .8rem; }
 
   @media (max-width: 520px) {
     .layout { padding-top: 32px; }
@@ -271,12 +275,12 @@
   <main>
     <div class="tools"><button type="button" class="link-btn" id="toggle">Abrir todos</button></div>
     <div id="list"></div>
+    <footer>
+      Datas aproximadas. Prazo por tamanho: até 200 páginas, 3 semanas; até 400, 1 mês; até 600, 6 semanas; acima disso, 2 meses.
+      O número de páginas varia conforme a edição.
+    </footer>
   </main>
 
-  <footer>
-    Datas aproximadas. Prazo por tamanho: até 200 páginas, 3 semanas; até 400, 1 mês; até 600, 6 semanas; acima disso, 2 meses.
-    O número de páginas varia conforme a edição.
-  </footer>
 </div>
 
 <script>
