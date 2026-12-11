@@ -22,7 +22,7 @@ O prazo de cada livro depende do número de páginas:
 | até 600 | 6 semanas |
 | mais de 600 | 2 meses |
 
-Cada livro começa no dia do encontro do livro anterior, e as datas se recalculam sozinhas. Elas são aproximadas, porque o número de páginas varia conforme a edição.
+Os encontros são sempre aos **sábados**: a data final vai para o sábado mais próximo do prazo, até 3 dias antes ou depois. Cada livro começa no dia do encontro do livro anterior, e as datas se recalculam sozinhas. Elas são aproximadas, porque o número de páginas varia conforme a edição.
 
 ## Como atualizar
 

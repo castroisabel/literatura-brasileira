@@ -277,7 +277,7 @@
     <div class="tools"><button type="button" class="link-btn" id="toggle">Abrir todos</button></div>
     <div id="list"></div>
     <footer>
-      Datas aproximadas. Prazo por tamanho: até 200 páginas, 3 semanas; até 400, 1 mês; até 600, 6 semanas; acima disso, 2 meses.
+      Os encontros são sempre aos sábados. Datas aproximadas. Prazo por tamanho: até 200 páginas, 3 semanas; até 400, 1 mês; até 600, 6 semanas; acima disso, 2 meses.
       O número de páginas varia conforme a edição.
       <p class="credit">Feito por Isabel Castro</p>
     </footer>
@@ -412,6 +412,12 @@ function prazo(p) {
   return              { label: "2 meses",   end: s => addMonths(s, 2) };
 }
 
+// Encontros sempre no sábado: o prazo vai para o sábado mais próximo (até 3 dias antes ou depois)
+const toSaturday = dt => {
+  const fwd = (6 - dt.getDay() + 7) % 7;
+  return addDays(dt, fwd <= 3 ? fwd : fwd - 7);
+};
+
 let cursor = parse(NEXT_START);
 BOOKS.forEach(b => {
   const fixed = READ_PERIODS[b.title];
@@ -419,7 +425,7 @@ BOOKS.forEach(b => {
   if (fixed) {
     b.start = parse(fixed[0]); b.end = parse(fixed[1]); b.dur = "1 mês";
   } else {
-    b.start = cursor; b.end = b.meet ? parse(b.meet) : prazo(b.pages).end(cursor); cursor = b.end;
+    b.start = cursor; b.end = b.meet ? parse(b.meet) : toSaturday(prazo(b.pages).end(cursor)); cursor = b.end;
   }
 });
 
