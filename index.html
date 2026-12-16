@@ -296,11 +296,11 @@
 
 // Livros já lidos, com as datas reais
 const READ_PERIODS = {
-  "A Moreninha": ["2026-10-01", "2026-10-31"],
-  "Memórias de um Sargento de Milícias": ["2026-11-01", "2026-11-30"],
+  "A Moreninha": ["2026-10-01", "2026-10-24"],
+  "Memórias de um Sargento de Milícias": ["2026-10-24", "2026-11-28"],
 };
 // Início do primeiro livro ainda não lido; os seguintes começam no dia do encontro anterior
-const NEXT_START = "2026-12-01";
+const NEXT_START = "2026-11-28";
 
 const BOOKS = [
   // Romantismo
@@ -457,7 +457,7 @@ BOOKS.forEach(b => {
   const fixed = READ_PERIODS[b.title];
   b.dur = prazo(b.pages).label;
   if (fixed) {
-    b.start = parse(fixed[0]); b.end = parse(fixed[1]); b.dur = "1 mês";
+    b.start = parse(fixed[0]); b.end = parse(fixed[1]); const sem = Math.round((b.end - b.start) / 6048e5); b.dur = `${sem} semana${sem === 1 ? "" : "s"}`;
   } else {
     b.start = cursor; b.end = b.meet ? parse(b.meet) : toSaturday(prazo(b.pages).end(cursor)); cursor = b.end;
   }
