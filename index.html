@@ -156,7 +156,6 @@
   summary:hover .title .t { text-decoration-color: var(--rosa); }
   .title .a { color: var(--muted); font-size: .88rem; }
   .title .ty { color: var(--muted); font-size: .82rem; margin-left: 4px; white-space: nowrap; }
-  .detail .place { font-size: .82rem; color: var(--muted); margin: 0 0 8px; }
   .title .per { font-size: .8rem; color: var(--muted); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 0 10px; }
   .title .per i { font-style: normal; color: var(--verde); font-weight: 500; }
 
@@ -396,36 +395,36 @@ const BOOKS = [
     syn: "Pedro, um jovem de Porto Alegre, perdeu o pai, Henrique, um professor negro morto numa abordagem policial. A partir dos objetos que ficaram no apartamento, ele tenta reconstruir quem o pai foi: a infância, a juventude, o casamento com a mãe de Pedro e a experiência de ser um homem negro numa cidade marcada pelo racismo." },
 ];
 
-// Onde cada autor(a) nasceu (aparece nos detalhes de cada livro)
-const PLACES = {
-  "Joaquim Manuel de Macedo": "nasceu em Itaboraí, RJ",
-  "Manuel Antônio de Almeida": "nasceu no Rio de Janeiro, RJ",
-  "José de Alencar": "nasceu em Messejana, hoje um bairro de Fortaleza, CE",
-  "Maria Firmina dos Reis": "nasceu em São Luís, MA",
-  "Bernardo Guimarães": "nasceu em Ouro Preto, MG",
-  "Machado de Assis": "nasceu no Rio de Janeiro, RJ",
-  "Raul Pompeia": "nasceu em Angra dos Reis, RJ",
-  "Aluísio Azevedo": "nasceu em São Luís, MA",
-  "Júlia Lopes de Almeida": "nasceu no Rio de Janeiro, RJ",
-  "Olavo Bilac": "nasceu no Rio de Janeiro, RJ",
-  "Cruz e Sousa": "nasceu em Desterro, hoje Florianópolis, SC",
-  "Euclides da Cunha": "nasceu em Cantagalo, RJ",
-  "Lima Barreto": "nasceu no Rio de Janeiro, RJ",
-  "Mário de Andrade": "nasceu em São Paulo, SP",
-  "Rachel de Queiroz": "nasceu em Fortaleza, CE",
-  "Graciliano Ramos": "nasceu em Quebrangulo, AL",
-  "Jorge Amado": "nasceu em Itabuna, BA",
-  "Erico Verissimo": "nasceu em Cruz Alta, RS",
-  "Carlos Drummond de Andrade": "nasceu em Itabira, MG",
-  "Lygia Fagundes Telles": "nasceu em São Paulo, SP",
-  "Ariano Suassuna": "nasceu em Nossa Senhora das Neves, hoje João Pessoa, PB",
-  "João Guimarães Rosa": "nasceu em Cordisburgo, MG",
-  "Clarice Lispector": "nasceu em Tchetchelnik, na Ucrânia, e cresceu em Maceió, AL, e no Recife, PE",
-  "Carolina Maria de Jesus": "nasceu em Sacramento, MG",
-  "Paulo Lins": "nasceu no Rio de Janeiro, RJ",
-  "Ana Maria Gonçalves": "nasceu em Ibiá, MG",
-  "Itamar Vieira Junior": "nasceu em Salvador, BA",
-  "Jeferson Tenório": "nasceu no Rio de Janeiro, RJ, e vive em Porto Alegre, RS",
+// Estado de origem de cada autor(a), ao lado do nome
+const STATES = {
+  "Joaquim Manuel de Macedo": "RJ",
+  "Manuel Antônio de Almeida": "RJ",
+  "José de Alencar": "CE",
+  "Maria Firmina dos Reis": "MA",
+  "Bernardo Guimarães": "MG",
+  "Machado de Assis": "RJ",
+  "Raul Pompeia": "RJ",
+  "Aluísio Azevedo": "MA",
+  "Júlia Lopes de Almeida": "RJ",
+  "Olavo Bilac": "RJ",
+  "Cruz e Sousa": "SC",
+  "Euclides da Cunha": "RJ",
+  "Lima Barreto": "RJ",
+  "Mário de Andrade": "SP",
+  "Rachel de Queiroz": "CE",
+  "Graciliano Ramos": "AL",
+  "Jorge Amado": "BA",
+  "Erico Verissimo": "RS",
+  "Carlos Drummond de Andrade": "MG",
+  "Lygia Fagundes Telles": "SP",
+  "Ariano Suassuna": "PB",
+  "João Guimarães Rosa": "MG",
+  "Clarice Lispector": "PE",
+  "Carolina Maria de Jesus": "MG",
+  "Paulo Lins": "RJ",
+  "Ana Maria Gonçalves": "MG",
+  "Itamar Vieira Junior": "BA",
+  "Jeferson Tenório": "RJ",
 };
 
 // ---------- Datas ----------
@@ -520,14 +519,13 @@ BOOKS.forEach((b, i) => {
         <span class="date" aria-label="Encontro em ${fmt(b.end, true)}"><span class="d">${b.end.getDate()}</span><span class="m">${MESES[b.end.getMonth()]} ${String(b.end.getFullYear()).slice(2)}</span></span>
         <span class="title">
           <span class="t">${esc(b.title)}</span> <span class="ty">${b.year}</span><br>
-          <span class="a">${esc(b.author)}</span>
+          <span class="a">${esc(b.author)}${STATES[b.author] ? ` · ${STATES[b.author]}` : ""}</span>
           <span class="per"><span>${fmt(b.start)} → ${fmt(b.end)}</span><i>${b.dur}</i></span>
         </span>
         <span class="end">${end}<span class="plus" aria-hidden="true">+</span></span>
       </summary>
       <div class="detail">
         <div class="meta">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</div>
-        ${PLACES[b.author] ? `<p class="place">${esc(b.author)} ${esc(PLACES[b.author])}.</p>` : ""}
         <p>${esc(b.syn)}</p>
       </div>
     </details>`;
