@@ -155,6 +155,8 @@
   }
   summary:hover .title .t { text-decoration-color: var(--rosa); }
   .title .a { color: var(--muted); font-size: .88rem; }
+  .title .ty { color: var(--muted); font-size: .82rem; margin-left: 4px; white-space: nowrap; }
+  .detail .place { font-size: .82rem; color: var(--muted); margin: 0 0 8px; }
   .title .per { font-size: .8rem; color: var(--muted); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 0 10px; }
   .title .per i { font-style: normal; color: var(--verde); font-weight: 500; }
 
@@ -175,6 +177,7 @@
   li.book.is-sel { background: linear-gradient(90deg, var(--rosa-soft), transparent 70%); }
 
   /* Lidos: riscados com X */
+  li.book.done .title .ty { color: var(--read); }
   li.book.done .title .t, li.book.done .title .a {
     color: var(--read); text-decoration: line-through; text-decoration-color: var(--rosa); text-decoration-thickness: 1.5px;
   }
@@ -393,6 +396,38 @@ const BOOKS = [
     syn: "Pedro, um jovem de Porto Alegre, perdeu o pai, Henrique, um professor negro morto numa abordagem policial. A partir dos objetos que ficaram no apartamento, ele tenta reconstruir quem o pai foi: a infância, a juventude, o casamento com a mãe de Pedro e a experiência de ser um homem negro numa cidade marcada pelo racismo." },
 ];
 
+// Onde cada autor(a) nasceu (aparece nos detalhes de cada livro)
+const PLACES = {
+  "Joaquim Manuel de Macedo": "nasceu em Itaboraí, RJ",
+  "Manuel Antônio de Almeida": "nasceu no Rio de Janeiro, RJ",
+  "José de Alencar": "nasceu em Messejana, hoje um bairro de Fortaleza, CE",
+  "Maria Firmina dos Reis": "nasceu em São Luís, MA",
+  "Bernardo Guimarães": "nasceu em Ouro Preto, MG",
+  "Machado de Assis": "nasceu no Rio de Janeiro, RJ",
+  "Raul Pompeia": "nasceu em Angra dos Reis, RJ",
+  "Aluísio Azevedo": "nasceu em São Luís, MA",
+  "Júlia Lopes de Almeida": "nasceu no Rio de Janeiro, RJ",
+  "Olavo Bilac": "nasceu no Rio de Janeiro, RJ",
+  "Cruz e Sousa": "nasceu em Desterro, hoje Florianópolis, SC",
+  "Euclides da Cunha": "nasceu em Cantagalo, RJ",
+  "Lima Barreto": "nasceu no Rio de Janeiro, RJ",
+  "Mário de Andrade": "nasceu em São Paulo, SP",
+  "Rachel de Queiroz": "nasceu em Fortaleza, CE",
+  "Graciliano Ramos": "nasceu em Quebrangulo, AL",
+  "Jorge Amado": "nasceu em Itabuna, BA",
+  "Erico Verissimo": "nasceu em Cruz Alta, RS",
+  "Carlos Drummond de Andrade": "nasceu em Itabira, MG",
+  "Lygia Fagundes Telles": "nasceu em São Paulo, SP",
+  "Ariano Suassuna": "nasceu em Nossa Senhora das Neves, hoje João Pessoa, PB",
+  "João Guimarães Rosa": "nasceu em Cordisburgo, MG",
+  "Clarice Lispector": "nasceu em Tchetchelnik, na Ucrânia, e cresceu em Maceió, AL, e no Recife, PE",
+  "Carolina Maria de Jesus": "nasceu em Sacramento, MG",
+  "Paulo Lins": "nasceu no Rio de Janeiro, RJ",
+  "Ana Maria Gonçalves": "nasceu em Ibiá, MG",
+  "Itamar Vieira Junior": "nasceu em Salvador, BA",
+  "Jeferson Tenório": "nasceu no Rio de Janeiro, RJ, e vive em Porto Alegre, RS",
+};
+
 // ---------- Datas ----------
 const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 const MESES_LONGOS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
@@ -475,7 +510,7 @@ BOOKS.forEach((b, i) => {
   const li = document.createElement("li");
   li.className = "book" + (b.read ? " done" : "") + (i === nextIdx ? " is-next" : "");
   li.id = "livro-" + i;
-  const meta = [`~${b.pages.toLocaleString("pt-BR")} páginas`, String(b.year)];
+  const meta = [`~${b.pages.toLocaleString("pt-BR")} páginas`];
   if (b.genre) meta.push(b.genre);
   const end = b.read ? `<span class="x" title="Lido" aria-label="Lido">✕</span>`
                      : (i === nextIdx ? `<span class="tag">agora</span>` : "");
@@ -484,7 +519,7 @@ BOOKS.forEach((b, i) => {
       <summary>
         <span class="date" aria-label="Encontro em ${fmt(b.end, true)}"><span class="d">${b.end.getDate()}</span><span class="m">${MESES[b.end.getMonth()]} ${String(b.end.getFullYear()).slice(2)}</span></span>
         <span class="title">
-          <span class="t">${esc(b.title)}</span><br>
+          <span class="t">${esc(b.title)}</span> <span class="ty">${b.year}</span><br>
           <span class="a">${esc(b.author)}</span>
           <span class="per"><span>${fmt(b.start)} → ${fmt(b.end)}</span><i>${b.dur}</i></span>
         </span>
@@ -492,6 +527,7 @@ BOOKS.forEach((b, i) => {
       </summary>
       <div class="detail">
         <div class="meta">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</div>
+        ${PLACES[b.author] ? `<p class="place">${esc(b.author)} ${esc(PLACES[b.author])}.</p>` : ""}
         <p>${esc(b.syn)}</p>
       </div>
     </details>`;
