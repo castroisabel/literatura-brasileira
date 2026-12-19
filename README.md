@@ -1,6 +1,6 @@
 # Clube de Literatura Brasileira
 
-Cronograma de leitura do nosso clube: 40 livros da literatura brasileira, do Romantismo ao Pós-Modernismo, de outubro de 2026 a janeiro de 2030.
+Cronograma de leitura do nosso clube: 43 livros da literatura brasileira, do Romantismo ao Pós-Modernismo, de outubro de 2026 a março de 2030.
 
 **🔗 Acesse:** https://castroisabel.github.io/literatura-brasileira/
 
