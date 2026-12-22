@@ -311,7 +311,7 @@ const BOOKS = [
     syn: "No Rio de Janeiro do tempo do rei D. João VI, Leonardo é filho de dois imigrantes portugueses que se conheceram no navio. Ainda menino, é criado pelo padrinho, um barbeiro que sonha vê-lo padre, mas ele prefere as travessuras, as festas e as confusões. Pelo caminho, cruza com comadres, ciganos, beatas e o temido major Vidigal, que vigia a cidade." },
   { mov: "Romantismo", title: "Iracema", author: "José de Alencar", year: 1865, pages: 130, read: true,
     syn: "No Ceará do século XVI, Iracema, a 'virgem dos lábios de mel', é a guardiã do segredo da jurema, a bebida sagrada do povo tabajara. Um dia, ela encontra na mata Martim, um guerreiro português aliado dos pitiguaras, inimigos de sua tribo. O encontro entre os dois põe em risco os votos de Iracema e a paz entre os povos." },
-  { mov: "Romantismo", title: "Úrsula", author: "Maria Firmina dos Reis", year: 1859, pages: 200,
+  { mov: "Romantismo", title: "Úrsula", author: "Maria Firmina dos Reis", year: 1859, pages: 200, meet: "2027-01-24",
     syn: "Tancredo, um jovem cavaleiro, sofre um acidente perto de uma fazenda no Maranhão e é socorrido por Túlio, um homem escravizado. Na fazenda, ele é cuidado por Úrsula, que vive isolada com a mãe doente, e os dois se aproximam, sob a sombra do comendador Fernando, tio da moça. Ao lado dessa história, personagens escravizados como Túlio e a velha Susana contam suas próprias vidas e memórias da África." },
   { mov: "Romantismo", title: "A Escrava Isaura", author: "Bernardo Guimarães", year: 1875, pages: 180,
     syn: "Isaura é uma jovem escravizada numa fazenda em Campos dos Goytacazes, educada como moça da elite pela antiga senhora da casa. Sem a proteção dela, fica à mercê de Leôncio, o novo senhor, que a deseja e se recusa a lhe dar a liberdade. Enquanto o pai tenta juntar dinheiro para comprar sua alforria, Isaura precisa resistir às investidas de Leôncio e de outros homens à sua volta." },
@@ -470,6 +470,7 @@ BOOKS.forEach(b => {
     b.start = parse(fixed[0]); b.end = parse(fixed[1]); const sem = Math.round((b.end - b.start) / 6048e5); b.dur = `${sem} semana${sem === 1 ? "" : "s"}`;
   } else {
     b.start = cursor; b.end = b.meet ? parse(b.meet) : toSaturday(prazo(b.pages).end(cursor)); cursor = b.end;
+    if (b.meet) { const sem = Math.round((b.end - b.start) / 6048e5); b.dur = `${sem} semana${sem === 1 ? "" : "s"}`; }
   }
 });
 
