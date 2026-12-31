@@ -128,6 +128,12 @@
   .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--rosa); }
   .tabs button:focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; border-radius: 3px; }
   .extras-intro { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  .group {
+    display: inline-block; margin-top: 18px; padding: 6px 14px; font-size: .85rem; font-weight: 500;
+    color: var(--verde); text-decoration: none; border: 1px solid var(--verde); border-radius: 999px; transition: background .15s;
+  }
+  .group:hover { background: var(--verde-soft); }
+  .group:focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
   .link-btn {
     font: inherit; font-size: .82rem; color: var(--muted); background: none; border: 0; padding: 4px 0; cursor: pointer;
     text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line);
@@ -266,6 +272,7 @@
       <div class="bar" role="progressbar" id="bar" aria-valuemin="0"><div id="barfill"></div></div>
       <div class="next" id="next"></div>
     </div>
+    <a class="group" href="https://chat.whatsapp.com/Kk6uVzq2ifdKsXkNB5bNMh" target="_blank" rel="noopener noreferrer nofollow">Entrar no grupo do WhatsApp <span aria-hidden="true">↗</span></a>
   </header>
 
   <aside class="cal" aria-label="Calendário de leitura">
